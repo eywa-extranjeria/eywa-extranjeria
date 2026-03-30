@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1e3a5f">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Extranjería Pro | Servicios Legales de Inmigración</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#2d4a3e">
+    <title>EYWA Extranjería - Expertos en Derecho de Migración | Valencia</title>
+    <meta name="description" content="Despacho especializado en derecho de extranjería en Valencia. Permisos de residencia, nacionalidad española, reagrupación familiar y asilo. Consulta gratuita.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -19,9 +22,24 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        primary: '#1e3a5f',
-                        secondary: '#c9a227',
-                        accent: '#f8f6f3',
+                        eywa: {
+                            50: '#f4f7f5',
+                            100: '#e3ebe6',
+                            200: '#c5d6ca',
+                            300: '#9bb8a4',
+                            400: '#6e947a',
+                            500: '#4a7357',
+                            600: '#385c44',
+                            700: '#2d4a3e',
+                            800: '#243d33',
+                            900: '#1f332b',
+                        },
+                        earth: {
+                            400: '#8b6f5c',
+                            500: '#6b5344',
+                            600: '#5a4539',
+                            700: '#4a3830',
+                        }
                     }
                 }
             }
@@ -29,115 +47,181 @@
     </script>
     <style>
         * { -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; }
-        .touch-manipulation { touch-action: manipulation; }
-        .safe-area-inset { padding-bottom: env(safe-area-inset-bottom); }
-        input, select, textarea { font-size: 16px; }
-        @supports (-webkit-touch-callout: none) {
-            .h-screen { height: -webkit-fill-available; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2d4a3e 0%, #4a7357 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .service-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .service-card:active { transform: scale(0.98); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2d4a3e 0%, #385c44 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:active { transform: scale(0.95); opacity: 0.9; }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp:active { transform: scale(0.95); opacity: 0.9; }
+        
+        .touch-target { min-height: 44px; min-width: 44px; }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        input, select, textarea {
+            font-size: 16px;
+            touch-action: manipulation;
+        }
+        
+        /* Estilo para el logo */
+        .logo-container {
+            width: 40px;
+            height: 40px;
+            position: relative;
+        }
+        
+        @media (min-width: 640px) {
+            .logo-container {
+                width: 48px;
+                height: 48px;
+            }
+        }
+        
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
     </style>
 </head>
-<body class="font-sans text-gray-800 bg-accent antialiased touch-manipulation">
+<body class="font-sans text-gray-800 bg-eywa-50 antialiased overflow-x-hidden">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 safe-area-inset">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
-                <a href="#" class="flex items-center space-x-2 sm:space-x-3">
-                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-lg flex items-center justify-center">
-                        <i class="fas fa-balance-scale text-white text-sm sm:text-lg"></i>
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="glass-effect border-b border-eywa-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16 sm:h-20">
+                    <!-- Logo EYWA -->
+                    <a href="#" class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0" onclick="window.scrollTo(0,0); return false;">
+                        <div class="logo-container">
+                            <img src="/mnt/kimi/upload/foto.jpeg" alt="EYWA Logo" class="drop-shadow-sm">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-xl sm:text-2xl font-bold text-eywa-800 leading-none">EYWA</span>
+                            <span class="text-[10px] sm:text-xs text-eywa-600 tracking-widest uppercase">Extranjería</span>
+                        </div>
+                    </a>
+                    
+                    <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                        <a href="#servicios" class="text-eywa-700 hover:text-earth-600 transition-colors font-medium text-sm lg:text-base">Servicios</a>
+                        <a href="#sobre-nosotros" class="text-eywa-700 hover:text-earth-600 transition-colors font-medium text-sm lg:text-base">Nosotros</a>
+                        <a href="#por-que-eywa" class="text-eywa-700 hover:text-earth-600 transition-colors font-medium text-sm lg:text-base">¿Por qué EYWA?</a>
+                        <a href="#contacto" class="bg-eywa-700 text-white px-5 py-2.5 rounded-full hover:bg-earth-600 transition-all font-medium shadow-md text-sm lg:text-base whitespace-nowrap">
+                            Consulta Gratis
+                        </a>
                     </div>
-                    <span class="font-serif text-xl sm:text-2xl font-bold text-primary tracking-tight">Extranjería<span class="text-secondary">Pro</span></span>
-                </a>
-                
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#servicios" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm">Servicios</a>
-                    <a href="#proceso" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm">Proceso</a>
-                    <a href="#contacto" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-primary/90 transition-all text-sm">Consulta</a>
+
+                    <button class="md:hidden touch-target flex items-center justify-center text-eywa-800 focus:outline-none" onclick="toggleMenu()" aria-label="Menú">
+                        <i class="fas fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
                 </div>
-
-                <button class="md:hidden text-primary text-xl p-2 -mr-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menú">
-                    <i class="fas fa-bars"></i>
-                </button>
             </div>
-        </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-4 py-3 space-y-1">
-                <a href="#servicios" class="block px-3 py-3 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Servicios</a>
-                <a href="#proceso" class="block px-3 py-3 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Proceso</a>
-                <a href="#contacto" class="block px-3 py-3 text-primary font-semibold bg-primary/5 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Consulta Gratis</a>
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-eywa-100 absolute w-full shadow-lg">
+                <div class="px-4 py-3 space-y-1">
+                    <a href="#servicios" class="block px-4 py-3 text-eywa-800 hover:bg-eywa-50 rounded-xl font-medium transition-colors touch-target flex items-center" onclick="closeMenu()">
+                        <i class="fas fa-briefcase w-6 text-eywa-500"></i>Servicios
+                    </a>
+                    <a href="#sobre-nosotros" class="block px-4 py-3 text-eywa-800 hover:bg-eywa-50 rounded-xl font-medium transition-colors touch-target flex items-center" onclick="closeMenu()">
+                        <i class="fas fa-users w-6 text-eywa-500"></i>Sobre Nosotros
+                    </a>
+                    <a href="#por-que-eywa" class="block px-4 py-3 text-eywa-800 hover:bg-eywa-50 rounded-xl font-medium transition-colors touch-target flex items-center" onclick="closeMenu()">
+                        <i class="fas fa-star w-6 text-eywa-500"></i>¿Por qué EYWA?
+                    </a>
+                    <a href="#contacto" class="block px-4 py-3 text-earth-600 font-bold hover:bg-eywa-50 rounded-xl transition-colors touch-target flex items-center" onclick="closeMenu()">
+                        <i class="fas fa-phone w-6"></i>Consulta Gratuita
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-[85vh] sm:min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
+    <!-- Hero -->
+    <section class="relative min-h-[90vh] sm:min-h-screen flex items-center pt-16 sm:pt-20 pb-8 sm:pb-0 overflow-hidden">
         <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/10"></div>
-            <div class="absolute top-10 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/20 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 left-0 w-48 h-48 sm:w-72 sm:h-72 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-10 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-eywa-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 sm:w-72 sm:h-72 bg-earth-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-8 sm:py-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="space-y-4 sm:space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-secondary/30 shadow-sm mx-auto lg:mx-0">
+                <div class="space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center justify-center lg:justify-start space-x-2 bg-white/90 backdrop-blur px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-eywa-200 shadow-sm mx-auto lg:mx-0">
                         <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0"></span>
-                        <span class="text-xs sm:text-sm font-medium text-primary">Consultas presenciales y online</span>
+                        <span class="text-xs sm:text-sm font-medium text-eywa-700">Disponibles para toda España</span>
                     </div>
                     
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary leading-tight">
-                        Tu futuro en <span class="text-secondary">España</span> comienza aquí
+                    <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-eywa-900 leading-tight">
+                        Regularizamos tu <span class="gradient-text">situación</span> en España
                     </h1>
                     
-                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-lg mx-auto lg:mx-0">
-                        Especialistas en derecho de extranjería. Resolvemos trámites de residencia, nacionalidad y reagrupación familiar con un 95% de éxito.
+                    <p class="text-base sm:text-lg lg:text-xl text-eywa-700 leading-relaxed max-w-lg mx-auto lg:mx-0 px-2 sm:px-0">
+                        Especialistas en derecho de extranjería. Desde Valencia, actuamos en todo el territorio español para defender tus derechos.
                     </p>
-
-                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                        <a href="#contacto" class="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-primary text-white rounded-full font-semibold text-base hover:bg-primary/90 transition-all hover:shadow-lg active:scale-95">
-                            Solicitar consulta
-                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-4 sm:px-0">
+                        <a href="#contacto" class="btn-primary inline-flex items-center justify-center text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold shadow-lg text-base sm:text-lg touch-target">
+                            Solicitar Consulta <i class="fas fa-arrow-right ml-2 text-sm"></i>
                         </a>
-                        <a href="#servicios" class="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-white text-primary border-2 border-primary rounded-full font-semibold text-base hover:bg-primary/5 transition-all active:scale-95">
-                            Ver servicios
+                        <a href="#servicios" class="inline-flex items-center justify-center bg-white text-eywa-800 border-2 border-eywa-300 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:border-eywa-500 hover:text-eywa-600 transition-all font-semibold text-base sm:text-lg touch-target">
+                            Ver Servicios
                         </a>
                     </div>
 
-                    <div class="flex items-center justify-center lg:justify-start space-x-4 pt-2">
-                        <div class="flex -space-x-2">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
-                        </div>
-                        <div class="text-left">
-                            <div class="flex text-secondary text-xs sm:text-sm">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                            <p class="text-xs sm:text-sm text-gray-600">+500 casos exitosos</p>
-                        </div>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 pt-2 text-eywa-600 text-xs sm:text-sm">
+                        <div class="flex items-center space-x-1.5"><i class="fas fa-check-circle text-green-600 text-sm"></i><span>Consulta inicial gratuita</span></div>
+                        <div class="flex items-center space-x-1.5"><i class="fas fa-check-circle text-green-600 text-sm"></i><span>Atención personalizada</span></div>
                     </div>
                 </div>
 
-                <div class="relative flex items-center justify-center lg:h-auto">
-                    <div class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-2xl sm:rounded-3xl transform rotate-3 opacity-20 blur-xl"></div>
-                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=800&fit=crop" alt="Abogado" class="relative rounded-2xl sm:rounded-3xl shadow-2xl w-full object-cover h-64 sm:h-80 lg:h-[500px]">
+                <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square">
+                        <div class="absolute inset-0 bg-gradient-to-br from-eywa-300 to-earth-400 rounded-2xl sm:rounded-3xl transform rotate-3 opacity-20"></div>
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80" alt="Abogada" class="relative rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl object-cover w-full h-full">
                         
-                        <div class="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-6 bg-white p-3 sm:p-5 rounded-xl shadow-xl max-w-[200px] sm:max-w-xs">
-                            <div class="flex items-center space-x-2 sm:space-x-3 mb-2">
-                                <div class="w-7 h-7 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-check text-green-600 text-xs sm:text-base"></i>
+                        <div class="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl shadow-lg border border-eywa-100">
+                            <div class="flex items-center space-x-2 sm:space-x-3">
+                                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-eywa-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-award text-eywa-700 text-sm sm:text-xl"></i>
                                 </div>
                                 <div>
-                                    <p class="font-bold text-primary text-xs sm:text-sm">Residencia Aprobada</p>
-                                    <p class="text-[10px] sm:text-xs text-gray-500">Hace 2 horas</p>
+                                    <p class="font-bold text-eywa-900 text-sm sm:text-base">+10 años</p>
+                                    <p class="text-xs text-eywa-600 hidden sm:block">de experiencia</p>
                                 </div>
                             </div>
-                            <p class="text-[10px] sm:text-xs text-gray-600 leading-snug">"Obtuve mi TIE en tiempo récord."</p>
+                        </div>
+
+                        <div class="absolute -top-3 -right-3 sm:-top-6 sm:-right-6 bg-earth-500 text-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-lg">
+                            <div class="text-center">
+                                <p class="text-lg sm:text-2xl font-bold">98%</p>
+                                <p class="text-[10px] sm:text-xs opacity-90">Éxito</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -145,351 +229,455 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="servicios" class="py-12 sm:py-20 lg:py-24 bg-white">
+    <!-- Services -->
+    <section id="servicios" class="py-16 sm:py-20 lg:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 lg:mb-16 px-4">
-                <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Nuestros Servicios</span>
-                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-primary mt-2 sm:mt-3 mb-3 sm:mb-4">Soluciones integrales de extranjería</h2>
-                <p class="text-sm sm:text-base text-gray-600">Asesoramiento especializado en todos los trámites de inmigración.</p>
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 reveal px-2">
+                <span class="text-earth-600 font-semibold tracking-wider uppercase text-xs sm:text-sm">Nuestros Servicios</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-eywa-900 mt-3 mb-4">Soluciones integrales para migrantes</h2>
+                <p class="text-sm sm:text-base lg:text-lg text-eywa-600 px-2 sm:px-0">Asesoramiento especializado en todas las materias de derecho de extranjería.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-                <!-- Service 1 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-id-card text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Permisos de Residencia</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Tramitación de residencia temporal y permanente, renovaciones y modificaciones.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Residencia no lucrativa</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Visa de trabajo</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Larga duración</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-eywa-500 to-eywa-700 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-id-card"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Permisos de Residencia</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Gestión completa de autorizaciones: cuenta ajena, cuenta propia, arraigo y renovaciones.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Arraigo laboral y social</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Tarjetas comunitarias</li>
                     </ul>
                 </div>
 
-                <!-- Service 2 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-users text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Reagrupación Familiar</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Reunifica a tu familia en España. Cónyuges, hijos y ascendientes.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Cónyuges e hijos</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Padres dependientes</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Arraigo familiar</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-earth-500 to-earth-600 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-passport"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Nacionalidad</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Tramitación por residencia, opción, carta de naturaleza y recuperación.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Preparación expedientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Examen CCSE y DELE</li>
                     </ul>
                 </div>
 
-                <!-- Service 3 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-flag text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Nacionalidad Española</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Gestión completa por residencia, opción o carta de naturaleza.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Por residencia</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Por opción (2 años)</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Examen CCSE</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-eywa-500 to-eywa-700 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-users"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Reagrupación</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Reunificación de familias: cónyuges, ascendientes, descendientes.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Cónyuges y parejas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Menores a cargo</li>
                     </ul>
                 </div>
 
-                <!-- Service 4 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-laptop-house text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Nómadas Digitales</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Visado para trabajadores remotos. Contrato + 2.000€/mes.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>1-3 años validez</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Incluye familia</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>20% trabajo España</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-earth-500 to-earth-600 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-hands-helping"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Asilo</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Defensa de solicitantes de asilo y protección internacional.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Solicitud inicial</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Recursos de denegación</li>
                     </ul>
                 </div>
 
-                <!-- Service 5 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-gavel text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Recursos y Apelaciones</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Defendemos tus derechos ante denegaciones de residencia.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Recursos admin.</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Juicio contencioso</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Recurso alzada</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-eywa-500 to-eywa-700 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-gavel"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Expulsiones</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Defensa en procedimientos de expulsión, inadmisión y devolución.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Recursos de expulsión</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Medidas cautelares</li>
                     </ul>
                 </div>
 
-                <!-- Service 6 -->
-                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
-                        <i class="fas fa-passport text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Golden Visa</h3>
-                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Residencia por inversión. Mínimo 500.000€ en inmuebles.</p>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Inversión 500K€</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Permiso trabajo</li>
-                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Viaje Schengen</li>
+                <div class="service-card bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-earth-500 to-earth-600 rounded-lg sm:rounded-xl flex items-center justify-center text-white text-lg sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-eywa-900 mb-2 sm:mb-3">Recursos</h3>
+                    <p class="text-eywa-600 text-sm sm:text-base mb-3 sm:mb-4 leading-relaxed">Impugnación de resoluciones por vía administrativa y judicial.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-eywa-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Recursos de alzada</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-xs"></i>Vía contenciosa</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Process Section -->
-    <section id="proceso" class="py-12 sm:py-20 lg:py-24 bg-primary text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-5">
-            <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 lg:mb-16 px-4">
-                <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Cómo Trabajamos</span>
-                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">Proceso simple y transparente</h2>
-                <p class="text-sm sm:text-base text-gray-300">Te acompañamos en cada paso hacia tu regularización.</p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-                <div class="relative text-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">1</div>
-                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Consulta</h3>
-                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Análisis gratuito de tu caso y estrategia legal.</p>
-                </div>
-
-                <div class="relative text-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">2</div>
-                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Documentación</h3>
-                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Preparamos y revisamos toda la documentación.</p>
-                </div>
-
-                <div class="relative text-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">3</div>
-                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Presentación</h3>
-                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Gestionamos ante Extranjería el expediente.</p>
-                </div>
-
-                <div class="relative text-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">4</div>
-                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Resolución</h3>
-                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Recibes tu autorización y asesoramiento.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-8 sm:py-12 lg:py-16 bg-accent">
+    <!-- About -->
+    <section id="sobre-nosotros" class="py-16 sm:py-20 lg:py-24 bg-eywa-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
-                <div class="p-2">
-                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">+500</div>
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Casos Exitosos</div>
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="relative reveal order-2 lg:order-1">
+                    <div class="absolute inset-0 bg-gradient-to-br from-eywa-400 to-earth-500 rounded-2xl sm:rounded-3xl transform -rotate-2 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80" alt="Selma Jubierre" class="relative rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl object-cover w-full h-64 sm:h-80 lg:h-[500px]">
+                    
+                    <div class="absolute -bottom-4 -right-2 sm:-bottom-6 sm:-right-6 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-lg border border-eywa-100 max-w-[200px] sm:max-w-xs">
+                        <div class="flex items-start space-x-2 sm:space-x-4">
+                            <div class="w-8 h-8 sm:w-12 sm:h-12 bg-eywa-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-quote-left text-eywa-600 text-sm sm:text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-eywa-800 font-medium italic text-xs sm:text-sm leading-relaxed">"Cada caso es una historia que merece ser escuchada y defendida."</p>
+                                <p class="text-earth-600 font-semibold text-xs sm:text-sm mt-1 sm:mt-2">— Selma Jubierre</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="p-2">
-                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">95%</div>
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Tasa de Éxito</div>
-                </div>
-                <div class="p-2">
-                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">15+</div>
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Años Exp.</div>
-                </div>
-                <div class="p-2">
-                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">24h</div>
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Respuesta</div>
+
+                <div class="space-y-4 sm:space-y-6 reveal order-1 lg:order-2">
+                    <span class="text-earth-600 font-semibold tracking-wider uppercase text-xs sm:text-sm">Sobre Nosotros</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-eywa-900 leading-tight">Compromiso con la <span class="gradient-text">justicia migratoria</span></h2>
+                    
+                    <div class="space-y-3 sm:space-y-4 text-sm sm:text-base lg:text-lg text-eywa-700 leading-relaxed">
+                        <p>EYWA Extranjería nace de la convicción de que el derecho de extranjería debe ser accesible y efectivo. Desde Valencia, actuamos en todo España.</p>
+                        <p>Nuestra fundadora, <strong class="text-eywa-900">Selma Jubierre Palos</strong>, es abogada especializada en Derecho de Extranjería con sólida trayectoria defendiendo derechos de personas migrantes.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 sm:gap-6 pt-4">
+                        <div class="flex items-center space-x-2 sm:space-x-3 bg-white p-3 sm:p-4 rounded-xl shadow-sm">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eywa-200 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-eywa-700 text-sm"></i></div>
+                            <div>
+                                <p class="font-semibold text-eywa-900 text-sm sm:text-base">Valencia</p>
+                                <p class="text-xs text-eywa-600">Sede principal</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 sm:space-x-3 bg-white p-3 sm:p-4 rounded-xl shadow-sm">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eywa-200 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-globe text-eywa-700 text-sm"></i></div>
+                            <div>
+                                <p class="font-semibold text-eywa-900 text-sm sm:text-base">Toda España</p>
+                                <p class="text-xs text-eywa-600">Ámbito nacional</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contacto" class="py-12 sm:py-20 lg:py-24 bg-primary relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-secondary/10 transform skew-x-12"></div>
+    <!-- Why Choose Us -->
+    <section id="por-que-eywa" class="py-16 sm:py-20 lg:py-24 bg-eywa-800 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-                <div class="text-white">
-                    <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Contacto</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mt-2 sm:mt-3 mb-4 sm:mb-6">Consulta gratuita</h2>
-                    <p class="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">Cuéntanos tu caso y te daremos una evaluación inicial sin compromiso.</p>
-                    
-                    <div class="space-y-4 sm:space-y-6">
-                        <div class="flex items-start space-x-3 sm:space-x-4">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-map-marker-alt text-secondary text-sm sm:text-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base">Dirección</h4>
-                                <p class="text-gray-300 text-xs sm:text-sm">Calle Mayor 123, 28013 Madrid</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start space-x-3 sm:space-x-4">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-phone text-secondary text-sm sm:text-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base">Teléfono</h4>
-                                <p class="text-gray-300 text-xs sm:text-sm">+34 912 345 678</p>
-                                <p class="text-[10px] sm:text-xs text-gray-400">Lun-Vie: 9:00 - 18:00</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start space-x-3 sm:space-x-4">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-envelope text-secondary text-sm sm:text-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base">Email</h4>
-                                <p class="text-gray-300 text-xs sm:text-sm">info@extranjeriapro.es</p>
-                            </div>
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 reveal px-2">
+                <span class="text-eywa-300 font-semibold tracking-wider uppercase text-xs sm:text-sm">¿Por qué elegirnos?</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mt-2 sm:mt-4 mb-3 sm:mb-6">Diferencia que marca el <span class="text-earth-400">resultado</span></h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-white/20 hover:bg-white/20 transition-all reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-earth-500 rounded-lg sm:rounded-xl flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-user-tie"></i></div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold mb-2 sm:mb-3">Especialización</h3>
+                    <p class="text-eywa-200 text-xs sm:text-sm leading-relaxed">Solo extranjería. Nuestra pasión y especialidad exclusiva.</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-white/20 hover:bg-white/20 transition-all reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-earth-500 rounded-lg sm:rounded-xl flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-heart"></i></div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold mb-2 sm:mb-3">Trato Personal</h3>
+                    <p class="text-eywa-200 text-xs sm:text-sm leading-relaxed">Cada cliente es único. Estrategia a medida para tu caso.</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-white/20 hover:bg-white/20 transition-all reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-earth-500 rounded-lg sm:rounded-xl flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-bolt"></i></div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold mb-2 sm:mb-3">Agilidad</h3>
+                    <p class="text-eywa-200 text-xs sm:text-sm leading-relaxed">Entendemos la urgencia. Eficiencia sin sacrificar calidad.</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-white/20 hover:bg-white/20 transition-all reveal touch-target">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 bg-earth-500 rounded-lg sm:rounded-xl flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold mb-2 sm:mb-3">Transparencia</h3>
+                    <p class="text-eywa-200 text-xs sm:text-sm leading-relaxed">Honorarios claros y realistas. Sin falsas promesas.</p>
+                </div>
+            </div>
+
+            <div class="mt-10 sm:mt-16 grid grid-cols-3 gap-2 sm:gap-8 text-center reveal px-2">
+                <div class="border-t border-white/20 pt-4 sm:pt-8">
+                    <p class="text-2xl sm:text-4xl font-bold text-earth-400 font-serif mb-1 sm:mb-2">500+</p>
+                    <p class="text-xs sm:text-base text-eywa-300">Casos resueltos</p>
+                </div>
+                <div class="border-t border-white/20 pt-4 sm:pt-8">
+                    <p class="text-2xl sm:text-4xl font-bold text-earth-400 font-serif mb-1 sm:mb-2">10+</p>
+                    <p class="text-xs sm:text-base text-eywa-300">Años experiencia</p>
+                </div>
+                <div class="border-t border-white/20 pt-4 sm:pt-8">
+                    <p class="text-2xl sm:text-4xl font-bold text-earth-400 font-serif mb-1 sm:mb-2">98%</p>
+                    <p class="text-xs sm:text-base text-eywa-300">Satisfacción</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 reveal px-2">
+                <span class="text-earth-600 font-semibold tracking-wider uppercase text-xs sm:text-sm">Testimonios</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-eywa-900 mt-2 sm:mt-4">Lo que dicen nuestros clientes</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                <div class="bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal">
+                    <div class="flex text-earth-500 mb-3 sm:mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-eywa-700 mb-4 sm:mb-6 italic text-sm sm:text-base">"Selma resolvió mi caso de reagrupación cuando otros abogados dijeron que era imposible. Su profesionalidad marcó la diferencia."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eywa-300 rounded-full flex items-center justify-center text-eywa-800 font-bold text-sm">M</div>
+                        <div>
+                            <p class="font-semibold text-eywa-900 text-sm sm:text-base">María G.</p>
+                            <p class="text-xs text-eywa-600">Reagrupación</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 shadow-2xl">
-                    <form action="mailto:info@extranjeriapro.es" method="post" enctype="text/plain" class="space-y-4 sm:space-y-5" onsubmit="return prepararEmail();">
-                        
+                <div class="bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal">
+                    <div class="flex text-earth-500 mb-3 sm:mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-eywa-700 mb-4 sm:mb-6 italic text-sm sm:text-base">"Gracias a EYWA obtuve mi nacionalidad tras años de incertidumbre. El proceso fue claro, transparente y exitoso."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eywa-300 rounded-full flex items-center justify-center text-eywa-800 font-bold text-sm">A</div>
                         <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Nombre completo *</label>
-                            <input type="text" name="nombre" id="nombre" required
-                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base" 
-                                placeholder="Ej: María García López">
+                            <p class="font-semibold text-eywa-900 text-sm sm:text-base">Ahmed K.</p>
+                            <p class="text-xs text-eywa-600">Nacionalidad</p>
                         </div>
-
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Teléfono *</label>
-                            <input type="tel" name="telefono" id="telefono" required
-                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base" 
-                                placeholder="+34 600 000 000">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Tipo de consulta *</label>
-                            <select name="servicio" id="servicio" required
-                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base bg-white">
-                                <option value="">Selecciona un servicio</option>
-                                <option value="Permiso de Residencia">Permiso de Residencia</option>
-                                <option value="Nacionalidad Española">Nacionalidad Española</option>
-                                <option value="Reagrupación Familiar">Reagrupación Familiar</option>
-                                <option value="Visa Nómada Digital">Visa Nómada Digital</option>
-                                <option value="Golden Visa">Golden Visa</option>
-                                <option value="Recursos y Apelaciones">Recursos y Apelaciones</option>
-                                <option value="Otro">Otro</option>
-                            </select>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Mensaje *</label>
-                            <textarea name="mensaje" id="mensaje" rows="3" sm:rows="4" required
-                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base resize-none" 
-                                placeholder="Describe brevemente tu situación y qué necesitas..."></textarea>
-                        </div>
-                        
-                        <button type="submit" 
-                            class="w-full bg-primary text-white font-bold py-3 sm:py-4 rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center space-x-2 text-sm sm:text-base">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Enviar consulta</span>
-                        </button>
-                        
-                        <p class="text-[10px] sm:text-xs text-gray-500 text-center leading-tight">
-                            Se abrirá tu aplicación de correo con los datos pre-rellenados
-                        </p>
-                    </form>
+                    </div>
                 </div>
+
+                <div class="bg-eywa-50 rounded-xl sm:rounded-2xl p-5 sm:p-8 border border-eywa-100 reveal">
+                    <div class="flex text-earth-500 mb-3 sm:mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-eywa-700 mb-4 sm:mb-6 italic text-sm sm:text-base">"Me ayudaron con un recurso de expulsión complejo. Su conocimiento del derecho es profundo y actualizado."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eywa-300 rounded-full flex items-center justify-center text-eywa-800 font-bold text-sm">J</div>
+                        <div>
+                            <p class="font-semibold text-eywa-900 text-sm sm:text-base">Juan P.</p>
+                            <p class="text-xs text-eywa-600">Recurso</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-eywa-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16 reveal px-2">
+                <span class="text-earth-600 font-semibold tracking-wider uppercase text-xs sm:text-sm">Preguntas Frecuentes</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-eywa-900 mt-2 sm:mt-4">Resolvemos tus dudas</h2>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4 reveal">
+                <details class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-eywa-100 group touch-target">
+                    <summary class="flex justify-between items-center p-4 sm:p-6 cursor-pointer list-none font-semibold text-eywa-900 hover:text-earth-600 transition-colors text-sm sm:text-base pr-8 sm:pr-12 relative">
+                        ¿Cuánto tiempo tarda un permiso de residencia?
+                        <span class="absolute right-4 sm:right-6 transform group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down text-eywa-500"></i></span>
+                    </summary>
+                    <div class="px-4 sm:px-6 pb-4 sm:pb-6 text-eywa-700 leading-relaxed text-xs sm:text-sm">Los plazos varían según el tipo de permiso y la oficina. Generalmente, entre 3-6 meses para permisos nuevos y 1-3 meses para renovaciones.</div>
+                </details>
+
+                <details class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-eywa-100 group touch-target">
+                    <summary class="flex justify-between items-center p-4 sm:p-6 cursor-pointer list-none font-semibold text-eywa-900 hover:text-earth-600 transition-colors text-sm sm:text-base pr-8 sm:pr-12 relative">
+                        ¿Puedo obtener la nacionalidad con antecedentes penales?
+                        <span class="absolute right-4 sm:right-6 transform group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down text-eywa-500"></i></span>
+                    </summary>
+                    <div class="px-4 sm:px-6 pb-4 sm:pb-6 text-eywa-700 leading-relaxed text-xs sm:text-sm">Depende de la gravedad y antigüedad. Las condenas por delitos graves o recientes pueden ser obstáculo, pero no todas son incompatibles.</div>
+                </details>
+
+                <details class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-eywa-100 group touch-target">
+                    <summary class="flex justify-between items-center p-4 sm:p-6 cursor-pointer list-none font-semibold text-eywa-900 hover:text-earth-600 transition-colors text-sm sm:text-base pr-8 sm:pr-12 relative">
+                        ¿Qué es el arraigo y quién puede solicitarlo?
+                        <span class="absolute right-4 sm:right-6 transform group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down text-eywa-500"></i></span>
+                    </summary>
+                    <div class="px-4 sm:px-6 pb-4 sm:pb-6 text-eywa-700 leading-relaxed text-xs sm:text-sm">El arraigo permite regularizar la situación bajo ciertos requisitos: arraigo social (3 años de estancia y oferta de empleo), arraigo laboral (2 años y vínculo laboral) o arraigo familiar.</div>
+                </details>
+
+                <details class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-eywa-100 group touch-target">
+                    <summary class="flex justify-between items-center p-4 sm:p-6 cursor-pointer list-none font-semibold text-eywa-900 hover:text-earth-600 transition-colors text-sm sm:text-base pr-8 sm:pr-12 relative">
+                        ¿Cómo funciona la primera consulta gratuita?
+                        <span class="absolute right-4 sm:right-6 transform group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down text-eywa-500"></i></span>
+                    </summary>
+                    <div class="px-4 sm:px-6 pb-4 sm:pb-6 text-eywa-700 leading-relaxed text-xs sm:text-sm">Analizamos tu situación, valoramos opciones legales y explicamos el procedimiento. Presencial en Valencia u online para toda España.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - BOTONES DE ACCIÓN RÁPIDA -->
+    <section id="contacto" class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-10 sm:mb-16 reveal">
+                <span class="text-earth-600 font-semibold tracking-wider uppercase text-xs sm:text-sm">Contacto</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-eywa-900 mt-2 sm:mt-4 mb-4 sm:mb-6">Inicia tu proceso hoy</h2>
+                <p class="text-sm sm:text-base lg:text-lg text-eywa-600 max-w-2xl mx-auto px-2 sm:px-0">
+                    La primera consulta es gratuita y sin compromiso. Contáctanos directamente por email o WhatsApp.
+                </p>
+            </div>
+
+            <!-- Botones de Acción Rápida -->
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center reveal px-4 sm:px-0">
+                
+                <!-- Email -->
+                <a href="mailto:eywaextranjeria@gmail.com?subject=Consulta%20Gratuita%20-%20EYWA%20Extranjería&body=Hola%20Selma,%0A%0AMe%20gustaría%20solicitar%20una%20consulta%20gratuita.%0A%0ATipo%20de%20consulta:%20[Indica%20aquí]%0A%0ABreve%20descripción:%0A[Escribe%20aquí]%0A%0ANombre:%0ATeléfono:%0A%0AGracias." 
+                   class="w-full sm:w-auto btn-primary inline-flex items-center justify-center text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold shadow-xl text-base sm:text-lg touch-target min-w-[280px] sm:min-w-[300px]">
+                    <i class="fas fa-envelope mr-3 text-xl"></i>
+                    Enviar Email
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/34694236452?text=Hola%20Selma,%20me%20gustaría%20solicitar%20una%20consulta%20gratuita%20sobre%20mi%20situación%20de%20extranjería." 
+                   target="_blank" 
+                   class="w-full sm:w-auto btn-whatsapp inline-flex items-center justify-center text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold shadow-xl text-base sm:text-lg touch-target min-w-[280px] sm:min-w-[300px]">
+                    <i class="fab fa-whatsapp mr-3 text-2xl"></i>
+                    WhatsApp
+                </a>
+            </div>
+
+            <!-- Info de contacto -->
+            <div class="mt-8 sm:mt-12 space-y-2 text-eywa-600 reveal">
+                <p class="text-sm sm:text-base">
+                    <i class="fas fa-envelope mr-2 text-earth-500"></i>
+                    eywaextranjeria@gmail.com
+                </p>
+                <p class="text-sm sm:text-base">
+                    <i class="fas fa-phone mr-2 text-earth-500"></i>
+                    +34 694 236 452
+                </p>
+                <p class="text-xs sm:text-sm text-eywa-500 mt-4">
+                    Horario: Lunes a Viernes, 9:00 - 18:00 | Valencia, España
+                </p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-8 sm:py-12 border-t border-gray-800">
+    <footer class="bg-eywa-900 text-eywa-200 py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
-                <div class="col-span-2">
-                    <div class="flex items-center space-x-2 sm:space-x-3 mb-3 sm:mb-4">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-secondary rounded-lg flex items-center justify-center">
-                            <i class="fas fa-balance-scale text-primary text-sm sm:text-lg"></i>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
+                <div class="col-span-2 md:col-span-1 space-y-3 sm:space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                            <img src="/mnt/kimi/upload/foto.jpeg" alt="EYWA" class="w-full h-full object-contain">
                         </div>
-                        <span class="font-serif text-xl sm:text-2xl font-bold">Extranjería<span class="text-secondary">Pro</span></span>
+                        <span class="font-serif text-lg sm:text-xl font-bold text-white">EYWA</span>
                     </div>
-                    <p class="text-gray-400 text-xs sm:text-sm mb-4 max-w-xs">Expertos en derecho de extranjería comprometidos con tu proyecto de vida en España.</p>
-                    <div class="flex space-x-3">
-                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
-                            <i class="fab fa-facebook-f text-sm"></i>
-                        </a>
-                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
-                            <i class="fab fa-instagram text-sm"></i>
-                        </a>
-                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
-                            <i class="fab fa-linkedin-in text-sm"></i>
-                        </a>
-                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed">Especialistas en derecho de extranjería. Desde Valencia, para toda España.</p>
                 </div>
-                
+
                 <div>
-                    <h4 class="font-bold text-sm sm:text-base mb-3">Servicios</h4>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
-                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Residencia</a></li>
-                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Nacionalidad</a></li>
-                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Reagrupación</a></li>
-                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Visa Nómada</a></li>
+                    <h4 class="text-white font-semibold mb-2 sm:mb-4 text-sm sm:text-base">Servicios</h4>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Residencia</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Nacionalidad</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Reagrupación</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Asilo</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
-                    <h4 class="font-bold text-sm sm:text-base mb-3">Legal</h4>
-                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
-                        <li><a href="#" class="hover:text-secondary transition-colors">Aviso Legal</a></li>
-                        <li><a href="#" class="hover:text-secondary transition-colors">Privacidad</a></li>
-                        <li><a href="#" class="hover:text-secondary transition-colors">Cookies</a></li>
+                    <h4 class="text-white font-semibold mb-2 sm:mb-4 text-sm sm:text-base">Legal</h4>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-2 sm:mb-4 text-sm sm:text-base">Contacto</h4>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+                        <li>Valencia, España</li>
+                        <li class="break-all">eywaextranjeria@gmail.com</li>
+                        <li>+34 694 236 452</li>
                     </ul>
                 </div>
             </div>
-            
-            <div class="border-t border-gray-800 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0">
-                <p class="text-gray-500 text-xs sm:text-sm text-center sm:text-left">© 2026 ExtranjeríaPro. Todos los derechos reservados.</p>
-                <p class="text-gray-500 text-xs sm:text-sm">Colegiados al ICAM Nº 12345</p>
+
+            <div class="border-t border-eywa-800 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0 text-center sm:text-left">
+                <p class="text-xs sm:text-sm">&copy; 2024 EYWA Extranjería. Todos los derechos reservados.</p>
+                <p class="text-xs text-eywa-400">Selma Jubierre Palos - Abogada Especialista</p>
             </div>
         </div>
     </footer>
 
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/34912345678" 
-       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-500 text-white rounded-full shadow-lg flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition-transform z-50 active:scale-95"
-       aria-label="Contactar por WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 bg-eywa-800 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-earth-600 z-40 touch-target">
+        <i class="fas fa-arrow-up text-sm sm:text-base"></i>
+    </button>
 
     <script>
-        function prepararEmail() {
-            const nombre = document.getElementById('nombre').value;
-            const telefono = document.getElementById('telefono').value;
-            const servicio = document.getElementById('servicio').value;
-            const mensaje = document.getElementById('mensaje').value;
+        // Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
             
-            const asunto = 'Nueva consulta: ' + servicio;
-            
-            const cuerpo = 'Hola ExtranjeríaPro,%0D%0A%0D%0A' +
-                          'Me gustaría solicitar información sobre: ' + servicio + '%0D%0A%0D%0A' +
-                          '--- DATOS DE CONTACTO ---%0D%0A' +
-                          'Nombre: ' + nombre + '%0D%0A' +
-                          'Teléfono: ' + telefono + '%0D%0A%0D%0A' +
-                          '--- MENSAJE ---%0D%0A' +
-                          mensaje + '%0D%0A%0D%0A' +
-                          '---%0D%0A' +
-                          'Enviado desde extranjeriapro.es';
-            
-            const form = document.querySelector('form');
-            form.action = 'mailto:info@extranjeriapro.es?subject=' + encodeURIComponent(asunto) + '&body=' + cuerpo;
-            
-            return true;
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMenu();
+            }
         }
-    </script>
 
+        function closeMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.add('hidden');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) closeMenu();
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar and Back to Top
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('shadow-md');
+            else navbar.classList.remove('shadow-md');
+            
+            if (window.scrollY > 400) backToTop.classList.remove('opacity-0', 'pointer-events-none');
+            else backToTop.classList.add('opacity-0', 'pointer-events-none');
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                    closeMenu();
+                }
+            });
+        });
+
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, false);
+    </script>
 </body>
 </html>
