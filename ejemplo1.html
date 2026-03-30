@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Extranjería Pro | Servicios Legales de Inmigración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a5f',
+                        secondary: '#c9a227',
+                        accent: '#f8f6f3',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        .touch-manipulation { touch-action: manipulation; }
+        .safe-area-inset { padding-bottom: env(safe-area-inset-bottom); }
+        input, select, textarea { font-size: 16px; }
+        @supports (-webkit-touch-callout: none) {
+            .h-screen { height: -webkit-fill-available; }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-accent antialiased touch-manipulation">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 safe-area-inset">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="#" class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-balance-scale text-white text-sm sm:text-lg"></i>
+                    </div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold text-primary tracking-tight">Extranjería<span class="text-secondary">Pro</span></span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm">Servicios</a>
+                    <a href="#proceso" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm">Proceso</a>
+                    <a href="#contacto" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-primary/90 transition-all text-sm">Consulta</a>
+                </div>
+
+                <button class="md:hidden text-primary text-xl p-2 -mr-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#servicios" class="block px-3 py-3 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Servicios</a>
+                <a href="#proceso" class="block px-3 py-3 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Proceso</a>
+                <a href="#contacto" class="block px-3 py-3 text-primary font-semibold bg-primary/5 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Consulta Gratis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] sm:min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/10"></div>
+            <div class="absolute top-10 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 sm:w-72 sm:h-72 bg-primary/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-8 sm:py-0">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="space-y-4 sm:space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-secondary/30 shadow-sm mx-auto lg:mx-0">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-medium text-primary">Consultas presenciales y online</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary leading-tight">
+                        Tu futuro en <span class="text-secondary">España</span> comienza aquí
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                        Especialistas en derecho de extranjería. Resolvemos trámites de residencia, nacionalidad y reagrupación familiar con un 95% de éxito.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                        <a href="#contacto" class="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-primary text-white rounded-full font-semibold text-base hover:bg-primary/90 transition-all hover:shadow-lg active:scale-95">
+                            Solicitar consulta
+                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="#servicios" class="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-white text-primary border-2 border-primary rounded-full font-semibold text-base hover:bg-primary/5 transition-all active:scale-95">
+                            Ver servicios
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-center lg:justify-start space-x-4 pt-2">
+                        <div class="flex -space-x-2">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white object-cover" alt="">
+                        </div>
+                        <div class="text-left">
+                            <div class="flex text-secondary text-xs sm:text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-600">+500 casos exitosos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-center lg:h-auto">
+                    <div class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-2xl sm:rounded-3xl transform rotate-3 opacity-20 blur-xl"></div>
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=800&fit=crop" alt="Abogado" class="relative rounded-2xl sm:rounded-3xl shadow-2xl w-full object-cover h-64 sm:h-80 lg:h-[500px]">
+                        
+                        <div class="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-6 bg-white p-3 sm:p-5 rounded-xl shadow-xl max-w-[200px] sm:max-w-xs">
+                            <div class="flex items-center space-x-2 sm:space-x-3 mb-2">
+                                <div class="w-7 h-7 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-check text-green-600 text-xs sm:text-base"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary text-xs sm:text-sm">Residencia Aprobada</p>
+                                    <p class="text-[10px] sm:text-xs text-gray-500">Hace 2 horas</p>
+                                </div>
+                            </div>
+                            <p class="text-[10px] sm:text-xs text-gray-600 leading-snug">"Obtuve mi TIE en tiempo récord."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-12 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 lg:mb-16 px-4">
+                <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Nuestros Servicios</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-primary mt-2 sm:mt-3 mb-3 sm:mb-4">Soluciones integrales de extranjería</h2>
+                <p class="text-sm sm:text-base text-gray-600">Asesoramiento especializado en todos los trámites de inmigración.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-id-card text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Permisos de Residencia</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Tramitación de residencia temporal y permanente, renovaciones y modificaciones.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Residencia no lucrativa</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Visa de trabajo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Larga duración</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-users text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Reagrupación Familiar</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Reunifica a tu familia en España. Cónyuges, hijos y ascendientes.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Cónyuges e hijos</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Padres dependientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Arraigo familiar</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-flag text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Nacionalidad Española</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Gestión completa por residencia, opción o carta de naturaleza.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Por residencia</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Por opción (2 años)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Examen CCSE</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-laptop-house text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Nómadas Digitales</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Visado para trabajadores remotos. Contrato + 2.000€/mes.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>1-3 años validez</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Incluye familia</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>20% trabajo España</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-gavel text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Recursos y Apelaciones</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Defendemos tus derechos ante denegaciones de residencia.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Recursos admin.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Juicio contencioso</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Recurso alzada</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group bg-accent rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-all active:scale-[0.98]">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-passport text-lg sm:text-xl lg:text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-primary mb-2">Golden Visa</h3>
+                    <p class="text-sm text-gray-600 mb-3 sm:mb-4 leading-relaxed">Residencia por inversión. Mínimo 500.000€ en inmuebles.</p>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Inversión 500K€</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Permiso trabajo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2 text-xs"></i>Viaje Schengen</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="proceso" class="py-12 sm:py-20 lg:py-24 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 lg:mb-16 px-4">
+                <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Cómo Trabajamos</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">Proceso simple y transparente</h2>
+                <p class="text-sm sm:text-base text-gray-300">Te acompañamos en cada paso hacia tu regularización.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                <div class="relative text-center">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">1</div>
+                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Consulta</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Análisis gratuito de tu caso y estrategia legal.</p>
+                </div>
+
+                <div class="relative text-center">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">2</div>
+                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Documentación</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Preparamos y revisamos toda la documentación.</p>
+                </div>
+
+                <div class="relative text-center">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">3</div>
+                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Presentación</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Gestionamos ante Extranjería el expediente.</p>
+                </div>
+
+                <div class="relative text-center">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-lg sm:text-xl mb-3 sm:mb-4 mx-auto">4</div>
+                    <h3 class="font-serif text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">Resolución</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-snug">Recibes tu autorización y asesoramiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-8 sm:py-12 lg:py-16 bg-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
+                <div class="p-2">
+                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">+500</div>
+                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Casos Exitosos</div>
+                </div>
+                <div class="p-2">
+                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">95%</div>
+                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Tasa de Éxito</div>
+                </div>
+                <div class="p-2">
+                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">15+</div>
+                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Años Exp.</div>
+                </div>
+                <div class="p-2">
+                    <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-primary mb-1">24h</div>
+                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Respuesta</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-12 sm:py-20 lg:py-24 bg-primary relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-secondary/10 transform skew-x-12"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+                <div class="text-white">
+                    <span class="text-secondary font-semibold tracking-wider uppercase text-xs sm:text-sm">Contacto</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mt-2 sm:mt-3 mb-4 sm:mb-6">Consulta gratuita</h2>
+                    <p class="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">Cuéntanos tu caso y te daremos una evaluación inicial sin compromiso.</p>
+                    
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-start space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-secondary text-sm sm:text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base">Dirección</h4>
+                                <p class="text-gray-300 text-xs sm:text-sm">Calle Mayor 123, 28013 Madrid</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-secondary text-sm sm:text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base">Teléfono</h4>
+                                <p class="text-gray-300 text-xs sm:text-sm">+34 912 345 678</p>
+                                <p class="text-[10px] sm:text-xs text-gray-400">Lun-Vie: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-secondary text-sm sm:text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base">Email</h4>
+                                <p class="text-gray-300 text-xs sm:text-sm">info@extranjeriapro.es</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 shadow-2xl">
+                    <form action="mailto:info@extranjeriapro.es" method="post" enctype="text/plain" class="space-y-4 sm:space-y-5" onsubmit="return prepararEmail();">
+                        
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Nombre completo *</label>
+                            <input type="text" name="nombre" id="nombre" required
+                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base" 
+                                placeholder="Ej: María García López">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Teléfono *</label>
+                            <input type="tel" name="telefono" id="telefono" required
+                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base" 
+                                placeholder="+34 600 000 000">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Tipo de consulta *</label>
+                            <select name="servicio" id="servicio" required
+                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base bg-white">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="Permiso de Residencia">Permiso de Residencia</option>
+                                <option value="Nacionalidad Española">Nacionalidad Española</option>
+                                <option value="Reagrupación Familiar">Reagrupación Familiar</option>
+                                <option value="Visa Nómada Digital">Visa Nómada Digital</option>
+                                <option value="Golden Visa">Golden Visa</option>
+                                <option value="Recursos y Apelaciones">Recursos y Apelaciones</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5">Mensaje *</label>
+                            <textarea name="mensaje" id="mensaje" rows="3" sm:rows="4" required
+                                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm sm:text-base resize-none" 
+                                placeholder="Describe brevemente tu situación y qué necesitas..."></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                            class="w-full bg-primary text-white font-bold py-3 sm:py-4 rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center space-x-2 text-sm sm:text-base">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Enviar consulta</span>
+                        </button>
+                        
+                        <p class="text-[10px] sm:text-xs text-gray-500 text-center leading-tight">
+                            Se abrirá tu aplicación de correo con los datos pre-rellenados
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 sm:py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 sm:space-x-3 mb-3 sm:mb-4">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-secondary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-balance-scale text-primary text-sm sm:text-lg"></i>
+                        </div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold">Extranjería<span class="text-secondary">Pro</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm mb-4 max-w-xs">Expertos en derecho de extranjería comprometidos con tu proyecto de vida en España.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary hover:text-primary transition-all">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-sm sm:text-base mb-3">Servicios</h4>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
+                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Residencia</a></li>
+                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Nacionalidad</a></li>
+                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Reagrupación</a></li>
+                        <li><a href="#servicios" class="hover:text-secondary transition-colors">Visa Nómada</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-sm sm:text-base mb-3">Legal</h4>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-secondary transition-colors">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Privacidad</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0">
+                <p class="text-gray-500 text-xs sm:text-sm text-center sm:text-left">© 2026 ExtranjeríaPro. Todos los derechos reservados.</p>
+                <p class="text-gray-500 text-xs sm:text-sm">Colegiados al ICAM Nº 12345</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/34912345678" 
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-500 text-white rounded-full shadow-lg flex items-center justify-center text-xl sm:text-2xl hover:scale-110 transition-transform z-50 active:scale-95"
+       aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function prepararEmail() {
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const servicio = document.getElementById('servicio').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            const asunto = 'Nueva consulta: ' + servicio;
+            
+            const cuerpo = 'Hola ExtranjeríaPro,%0D%0A%0D%0A' +
+                          'Me gustaría solicitar información sobre: ' + servicio + '%0D%0A%0D%0A' +
+                          '--- DATOS DE CONTACTO ---%0D%0A' +
+                          'Nombre: ' + nombre + '%0D%0A' +
+                          'Teléfono: ' + telefono + '%0D%0A%0D%0A' +
+                          '--- MENSAJE ---%0D%0A' +
+                          mensaje + '%0D%0A%0D%0A' +
+                          '---%0D%0A' +
+                          'Enviado desde extranjeriapro.es';
+            
+            const form = document.querySelector('form');
+            form.action = 'mailto:info@extranjeriapro.es?subject=' + encodeURIComponent(asunto) + '&body=' + cuerpo;
+            
+            return true;
+        }
+    </script>
+
+</body>
+</html>
