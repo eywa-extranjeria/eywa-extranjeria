@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mundo del Automóvil</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #333;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .coche {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #111;
+      color: white;
+      margin-top: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Botón de editar */
+    .edit-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="site-title">🚗 Mundo del Automóvil</h1>
+  <p id="site-subtitle">Descubre los mejores coches del momento</p>
+</header>
+
+<nav>
+  <a href="#inicio" id="nav-inicio">Inicio</a>
+  <a href="#coches" id="nav-coches">Coches</a>
+  <a href="#contacto" id="nav-contacto">Contacto</a>
+</nav>
+
+<section id="inicio">
+  <h2 id="bienvenido-titulo">Bienvenido</h2>
+  <p id="bienvenido-texto">Esta es una página sencilla dedicada al mundo de los coches...</p>
+</section>
+
+<section id="coches">
+  <h2 id="coches-titulo">Modelos destacados</h2>
+  <div id="lista-coches">
+    <!-- Cargado dinámicamente -->
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Email: <span id="contacto-email">contacto@cochesweb.com</span></p>
+  <p>Teléfono: <span id="contacto-telefono">+34 600 123 456</span></p>
+</section>
+
+<footer>
+  <p id="footer-texto">© 2026 Mundo del Automóvil</p>
+</footer>
+
+<!-- Botón para editar en GitHub.dev -->
+<a href="https://github.dev/tuusuario/tu-repo/blob/main/content/general.md" 
+   class="edit-btn" 
+   target="_blank"
+   id="edit-link">
+  ✏️ Editar contenido
+</a>
+
+<!-- Cargar contenido -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+// Parseador simple de frontmatter
+function parseFrontmatter(text) {
+  const match = text.match(/^---\n([\s\S]*?)\n---/);
+  if (!match) return {};
+  return jsyaml.load(match[1]);
+}
+
+async function cargarContenido() {
+  try {
+    // Cargar textos generales
+    const respGeneral = await fetch('/content/general.md');
+    const textGeneral = await respGeneral.text();
+    const general = parseFrontmatter(textGeneral);
+    
+    // Aplicar a la web
+    document.getElementById('site-title').textContent = general.titulo_sitio;
+    document.getElementById('site-subtitle').textContent = general.subtitulo_sitio;
+    document.getElementById('nav-inicio').textContent = general.nav_inicio;
+    document.getElementById('nav-coches').textContent = general.nav_coches;
+    document.getElementById('nav-contacto').textContent = general.nav_contacto;
+    document.getElementById('bienvenido-titulo').textContent = general.bienvenido_titulo;
+    document.getElementById('bienvenido-texto').textContent = general.bienvenido_texto;
+    document.getElementById('coches-titulo').textContent = general.coches_titulo;
+    document.getElementById('contacto-email').textContent = general.email;
+    document.getElementById('contacto-telefono').textContent = general.telefono;
+    document.getElementById('footer-texto').textContent = general.footer;
+    
+    // Actualizar enlace de edición con el repo actual
+    const repo = window.location.hostname.includes('github.io') 
+      ? window.location.pathname.split('/')[1] 
+      : 'tu-repo';
+    document.getElementById('edit-link').href = 
+      `https://github.dev/tuusuario/${repo}/blob/main/content/`;
+    
+    // Cargar coches
+    const respCoches = await fetch('/content/coches.md');
+    const textCoches = await respCoches.text();
+    const cochesData = parseFrontmatter(textCoches);
+    
+    const contenedor = document.getElementById('lista-coches');
+    contenedor.innerHTML = '';
+    
+    cochesData.coches.forEach(coche => {
+      const div = document.createElement('div');
+      div.className = 'coche';
+      div.innerHTML = `
+        <h3>${coche.nombre}</h3>
+        <img src="${coche.imagen}" alt="${coche.nombre}" loading="lazy">
+        <p>${coche.descripcion}</p>
+      `;
+      contenedor.appendChild(div);
+    });
+    
+  } catch (e) {
+    console.error('Error cargando contenido:', e);
+  }
+}
+
+cargarContenido();
+</script>
+
+</body>
+</html>
